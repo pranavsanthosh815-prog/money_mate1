@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MoneyMate – Personal Finance Tracker</title>
+<meta name="claude:search" content="MoneyMate is a personal finance tracker for UAE and India (AED and rupees, UPI and card, remittance converter). It logs income and daily expenses, shows a dashboard with category and weekly charts, tracks a monthly budget, savings goals, money friends have given with paid or pending status and contacts, and a weekly task planner. Similar to an expense manager app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5f9;--card:#fff;--tx:#14213d;--mu:#6b7690;--ac:#4f46e5;--ac2:#eef0ff;--bd:#e3e7f0;--rd:#e5484d;--gn:#12a06b;--or:#f59e0b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1322;--card:#171e33;--tx:#e8ecf8;--mu:#97a2c0;--ac:#818cf8;--ac2:#232b4a;--bd:#28314f;--rd:#ff6b70;--gn:#34d399;--or:#fbbf24}}
+:root[data-theme="dark"]{--bg:#0e1322;--card:#171e33;--tx:#e8ecf8;--mu:#97a2c0;--ac:#818cf8;--ac2:#232b4a;--bd:#28314f;--rd:#ff6b70;--gn:#34d399;--or:#fbbf24}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:880px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.logo{font-size:22px;font-weight:800}.logo i{font-style:normal;background:var(--ac);color:#fff;border-radius:10px;padding:2px 8px;margin-right:6px}
+.top div{display:flex;gap:6px}.top select{width:auto}
+input,select,button{font:inherit;color:var(--tx)}
+input,select{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;width:100%;min-width:0}
+button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--ac);color:#fff;font-weight:600}
+button.g{background:transparent;color:var(--mu);padding:4px 8px}button.s{background:var(--ac2);color:var(--ac)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+.tabs button{background:var(--card);color:var(--mu);border:1px solid var(--bd);white-space:nowrap}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}@media(min-width:620px){.g4{grid-template-columns:repeat(4,1fr)}}
+.g2{display:grid;gap:12px}@media(min-width:620px){.g2{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px}
+.st small{color:var(--mu);display:block}.st b{font-size:19}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.row.t{grid-template-columns:2fr 1fr}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--bd)}.li:first-of-type{border-top:0}
+.li small{color:var(--mu);display:block}.am{font-weight:700;white-space:nowrap}.neg{color:var(--rd)}.pos{color:var(--gn)}
+.bar{height:9px;background:var(--ac2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:9px}
+.bl{display:flex;justify-content:space-between;font-size:13px;margin:8px 0 3px}
+.wk{display:flex;align-items:flex-end;gap:8px;height:120px}.wk div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.wk i{display:block;background:var(--ac);border-radius:6px 6px 0 0;min-height:2px;margin-bottom:3px}
+.tk{display:flex;align-items:center;gap:8px;padding:5px 0}.tk input{width:auto}.tk span{flex:1}.tk.d span{text-decoration:line-through;color:var(--mu)}
+.day h2{color:var(--ac)}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--ac2);color:var(--ac);font-weight:600}.tag.p{background:#fff3d6;color:#a16207}.tag.ok{background:#d9f7ea;color:#0b7a52}
+.e{color:var(--mu);text-align:center;padding:10px}a{color:var(--ac)}
+.fl{display:flex;gap:8px;margin-bottom:8px}
+body{background-image:radial-gradient(700px 320px at 85% -60px,color-mix(in srgb,var(--ac) 24%,transparent),transparent);background-repeat:no-repeat}
+.card button:not(.g):not(.s){background:var(--g)}.tabs button.on{background:var(--g)}.logo i{background:var(--g)}.bar i{background:var(--g)}
+.hero{background:var(--g);color:#fff;border:0}.hero small{color:#ffffffd0}
+.s.on{background:var(--ac);color:#fff}
+[data-sty=soft] .card{border-color:transparent;box-shadow:0 8px 26px rgb(20 30 70/.10)}
+[data-sty=sharp] .card{border-radius:4px}[data-sty=sharp] input,[data-sty=sharp] select,[data-sty=sharp] button{border-radius:4px}
+.dots{display:flex;gap:10px;flex-wrap:wrap}.dot{width:36px;height:36px;border-radius:50%;padding:0;border:3px solid transparent}.dot.on{border-color:var(--tx)}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><div class="logo"><i>M</i>MoneyMate</div><div><select id="co"><option value="Both">🇦🇪🇮🇳 UAE + India</option><option value="UAE">🇦🇪 UAE</option><option value="IN">🇮🇳 India</option></select><select id="cur"><option>AED</option><option>₹</option><option>$</option><option>€</option></select><button class="s" id="pb">🎨</button><button class="s" id="th">🌓</button></div></div>
+<div class="card" id="pp" style="display:none"></div>
+<div class="tabs" id="tabs"></div>
+<div id="main"></div>
+<p class="e"><button class="g" onclick="reset()">Reset all data</button></p>
+</div>
+<script>
+var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+var BASE=["Food","Travel","Bills","Shopping","Health","Rent","Fun","Other"],CATS=[];
+var CO={UAE:{c:["Salik / Parking","DEWA / Utilities","Etisalat / du","Remittance home"],p:["Cash","Card","Apple Pay","Bank transfer"]},IN:{c:["Recharge","Petrol","Gas cylinder","EMI / Loan","Chit / Kuri","School fees","Gold","Insurance"],p:["UPI","GPay","PhonePe","Paytm","Net banking"]}};
+function cats(){var c=BASE.slice();["UAE","IN"].forEach(function(k){if(S.co=="Both"||S.co==k)c=c.concat(CO[k].c)});return c}
+function pays(){var c=["Cash","Card"];["UAE","IN"].forEach(function(k){if(S.co=="Both"||S.co==k)c=c.concat(CO[k].p.filter(function(x){return c.indexOf(x)<0}))});return c}
+function conv(){return'<div class="card"><h2>AED ⇄ INR converter (sending money home)</h2><div class="row"><input id="ca" type="number" inputmode="decimal" placeholder="Amount in AED" oninput="cv()"><input id="cr" type="number" inputmode="decimal" placeholder="Today’s rate: 1 AED = ? ₹" value="'+(S.rate||"")+'" oninput="cv()"></div><b id="co2">—</b></div>'}
+function cv(){var a=num("ca"),r=num("cr");S.rate=r||0;save();$("co2").textContent=a>0&&r>0?"= ₹ "+(a*r).toLocaleString("en-IN",{maximumFractionDigits:2}):"—"}
+var S={cur:"AED",budget:0,tx:[],goals:[],fr:[],sc:{}},tab="dash",KEY="moneymate-v1",q="",fc="All";
+try{var raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+S.co=S.co||"Both";CATS=cats();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){return iso(new Date())}
+function m(n){return S.cur+" "+(Math.round(n*100)/100).toLocaleString(S.cur=="₹"?"en-IN":"en-US")}
+function sum(a,f){return a.reduce(function(t,x){return t+(f?f(x):x.amt)},0)}
+function uid(){return Date.now()+Math.random()}
+function val(i){return $(i).value.trim()}
+function num(i){return parseFloat($(i).value)}
+function mo(){return S.tx.filter(function(x){return x.date.slice(0,7)==today().slice(0,7)})}
+function exps(a){return a.filter(function(x){return x.type=="exp"})}
+function bar(p,c){return'<div class="bar"><i style="width:'+Math.min(100,Math.max(0,p))+'%'+(c?';background:'+c:'')+'"></i></div>'}
+function go(t){tab=t;render()}
+function addTx(){var it=val("i1"),a=num("a1");if(!it||!(a>0))return alert("Enter item and amount");
+ S.tx.unshift({id:uid(),type:$("y1").value,date:$("d1").value||today(),item:it,cat:$("c1").value,pay:$("p1").value,amt:a});save();render()}
+function del(k,id){S[k]=S[k].filter(function(x){return x.id!=id});save();render()}
+function setBud(){S.budget=num("bd")||0;save();render()}
+function addGoal(){var n=val("gn"),t=num("gt");if(!n||!(t>0))return alert("Enter goal name and target");S.goals.push({id:uid(),name:n,target:t,saved:0});save();render()}
+function addTo(id){var a=parseFloat(prompt?"":"");}
+function contrib(id){var el=$("g"+id),a=parseFloat(el.value);if(!(a>0))return;S.goals.forEach(function(g){if(g.id==id)g.saved+=a});save();render()}
+function addFr(){var n=val("n3");if(!n)return alert("Enter name");S.fr.unshift({id:uid(),name:n,phone:val("p3"),amt:num("g3")||0,note:val("t3"),paid:false});save();render()}
+function paid(id){S.fr.forEach(function(f){if(f.id==id)f.paid=!f.paid});save();render()}
+function addTk(d){var e=$("tk"+d),t=$("tm"+d).value;if(!e.value.trim())return;(S.sc[d]=S.sc[d]||[]).push({id:uid(),t:e.value.trim(),time:t,done:false});S.sc[d].sort(function(a,b){return a.time<b.time?-1:1});save();render()}
+function tg(d,id){S.sc[d].forEach(function(x){if(x.id==id)x.done=!x.done});save();render()}
+function dt(d,id){S.sc[d]=S.sc[d].filter(function(x){return x.id!=id});save();render()}
+function reset(){if(confirm("Delete all data?")){S={cur:S.cur,co:S.co,pal:S.pal,sty:S.sty,budget:0,tx:[],goals:[],fr:[],sc:{}};save();render()}}
+function render(){
+ var T=[["dash","Dashboard"],["tx","Transactions"],["goal","Goals"],["fr","Friends"],["wk","Weekly plan"]];
+ $("tabs").innerHTML=T.map(function(x){return'<button class="'+(tab==x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join("");
+ var h="",M=mo(),inc=sum(M.filter(function(x){return x.type=="inc"})),sp=sum(exps(M)),b=S.budget;
+ if(tab=="dash"){
+  var t=today(),td=sum(exps(S.tx).filter(function(x){return x.date==t}));
+  h='<div class="g4"><div class="card st"><small>Income (month)</small><b class="pos">'+m(inc)+'</b></div><div class="card st"><small>Spent (month)</small><b class="neg">'+m(sp)+'</b></div><div class="card st hero"><small>Balance</small><b>'+m(inc-sp)+'</b></div><div class="card st"><small>Spent today</small><b>'+m(td)+'</b></div></div>';
+  h+='<div class="card"><h2>Monthly budget</h2><div class="row t"><input id="bd" type="number" inputmode="decimal" placeholder="Set budget" value="'+(b||"")+'"><button onclick="setBud()">Save</button></div>'+(b?'<div class="bl"><span>'+m(sp)+' of '+m(b)+'</span><span>'+Math.round(sp/b*100)+'%</span></div>'+bar(sp/b*100,sp>b?"var(--rd)":sp>b*.8?"var(--or)":"var(--gn)")+'<small style="color:var(--mu)">'+(sp>b?"Over budget by "+m(sp-b):m(b-sp)+" left this month")+'</small>':'')+'</div>';
+  var days=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=iso(d);days.push([DAYS[(d.getDay()+6)%7].slice(0,3),sum(exps(S.tx).filter(function(x){return x.date==k}))])}
+  var mx=Math.max.apply(null,days.map(function(x){return x[1]}).concat([1]));
+  h+='<div class="g2"><div class="card"><h2>Last 7 days</h2><div class="wk">'+days.map(function(x){return'<div><i style="height:'+x[1]/mx*90+'px"></i>'+x[0]+'</div>'}).join("")+'</div></div>';
+  var cs=CATS.map(function(c){return[c,sum(exps(M).filter(function(x){return x.cat==c}))]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]});
+  h+='<div class="card"><h2>Spending by category</h2>'+(cs.length?cs.map(function(c){return'<div class="bl"><span>'+c[0]+'</span><span>'+m(c[1])+'</span></div>'+bar(c[1]/sp*100)}).join(""):'<div class="e">No expenses this month</div>')+'</div></div>';
+  var pend=sum(S.fr.filter(function(f){return!f.paid}),function(f){return f.amt});
+  h+='<div class="g4"><div class="card st"><small>Goals saved</small><b>'+m(sum(S.goals,function(g){return g.saved}))+'</b></div><div class="card st"><small>Friends’ funds pending</small><b>'+m(pend)+'</b></div></div>'
+ ;h+=conv()}else if(tab=="tx"){
+  h='<div class="card"><div class="row"><select id="y1"><option value="exp">Expense</option><option value="inc">Income</option></select><input id="d1" type="date" value="'+today()+'"></div><div class="row t"><input id="i1" placeholder="Item (e.g. Lunch, Salary)"><input id="a1" type="number" inputmode="decimal" placeholder="Amount"></div><div class="row"><select id="c1">'+CATS.map(function(c){return"<option>"+c+"</option>"}).join("")+'</select><select id="p1">'+pays().map(function(c){return"<option>"+c+"</option>"}).join("")+'</select></div><button onclick="addTx()">Add transaction</button></div>';
+  var L=S.tx.filter(function(x){return(fc=="All"||x.cat==fc)&&x.item.toLowerCase().indexOf(q.toLowerCase())>-1});
+  h+='<div class="card"><div class="fl"><input id="q" placeholder="Search…" value="'+esc(q)+'" oninput="q=this.value;render();$(\'q\').focus();$(\'q\').setSelectionRange(q.length,q.length)"><select id="fc" onchange="fc=this.value;render()" style="width:130px">'+["All"].concat(CATS).map(function(c){return'<option'+(c==fc?" selected":"")+'>'+c+'</option>'}).join("")+'</select></div>'+
+  (L.length?L.map(function(x){return'<div class="li"><div>'+esc(x.item)+'<small>'+esc(x.cat)+' · '+esc(x.pay)+' · '+x.date+'</small></div><div><span class="am '+(x.type=="inc"?"pos":"neg")+'">'+(x.type=="inc"?"+":"-")+m(x.amt)+'</span><button class="g" onclick="del(\'tx\','+x.id+')">✕</button></div></div>'}).join(""):'<div class="e">No transactions found</div>')+'</div>'
+ }else if(tab=="goal"){
+  h='<div class="card"><div class="row t"><input id="gn" placeholder="Goal (e.g. New phone, Emergency fund)"><input id="gt" type="number" inputmode="decimal" placeholder="Target"></div><button onclick="addGoal()">Add goal</button></div>'+
+  (S.goals.length?S.goals.map(function(g){var p=g.saved/g.target*100;return'<div class="card"><div class="bl" style="margin-top:0"><b>'+esc(g.name)+'</b><button class="g" onclick="del(\'goals\','+g.id+')">✕</button></div>'+bar(p,"var(--gn)")+'<div class="bl"><span>'+m(g.saved)+' / '+m(g.target)+'</span><span>'+Math.round(p)+'%</span></div><div class="fl"><input id="g'+g.id+'" type="number" inputmode="decimal" placeholder="Add cash saved"><button onclick="contrib('+g.id+')">Add</button></div></div>'}).join(""):'<div class="e">No savings goals yet</div>')
+ }else if(tab=="fr"){
+  h='<div class="card"><div class="row"><input id="n3" placeholder="Friend’s name"><input id="p3" type="tel" placeholder="Phone e.g. +971… or +91…"></div><div class="row"><input id="g3" type="number" inputmode="decimal" placeholder="Fund amount"><input id="t3" placeholder="Note (e.g. return by March)"></div><button onclick="addFr()">Add friend</button></div><div class="card">'+
+  (S.fr.length?S.fr.map(function(f){var ph=f.phone.replace(/[^0-9]/g,"");if(f.phone.trim()[0]!="+"){ph=(S.co=="IN"?"91":"971")+ph.replace(/^0+/,"")}return'<div class="li"><div><b>'+esc(f.name)+'</b> <span class="tag '+(f.paid?"ok":"p")+'">'+(f.paid?"Paid back":"Pending")+'</span><small>'+(f.phone?'<a href="tel:'+esc(f.phone)+'">'+esc(f.phone)+'</a> · <a href="https://wa.me/'+ph+'">WhatsApp</a>':"No number")+(f.note?" · "+esc(f.note):"")+'</small></div><div><span class="am">'+m(f.amt)+'</span><button class="g" onclick="paid('+f.id+')">'+(f.paid?"↩":"✓")+'</button><button class="g" onclick="del(\'fr\','+f.id+')">✕</button></div></div>'}).join(""):'<div class="e">No friends added yet</div>')+'</div>'
+ }else{
+  var all=0,dn=0;DAYS.forEach(function(d){(S.sc[d]||[]).forEach(function(x){all++;if(x.done)dn++})});
+  h='<div class="card"><div class="bl" style="margin-top:0"><b>Week progress</b><span>'+dn+'/'+all+' done</span></div>'+bar(all?dn/all*100:0,"var(--gn)")+'</div><div class="g2">'+DAYS.map(function(d){var L=S.sc[d]||[];return'<div class="card day"><h2>'+d+'</h2>'+L.map(function(x){return'<div class="tk'+(x.done?" d":"")+'"><input type="checkbox" '+(x.done?"checked":"")+' onchange="tg(\''+d+'\','+x.id+')"><span>'+(x.time?'<b>'+x.time+'</b> ':"")+esc(x.t)+'</span><button class="g" onclick="dt(\''+d+'\','+x.id+')">✕</button></div>'}).join("")+'<div class="fl" style="margin-top:8px"><input id="tm'+d+'" type="time" style="width:105px"><input id="tk'+d+'" placeholder="Task"><button onclick="addTk(\''+d+'\')">+</button></div></div>'}).join("")+'</div>'
+ }
+ $("main").innerHTML=h
+}
+$("cur").value=S.cur;$("co").value=S.co;$("cur").onchange=function(){S.cur=this.value;save();render()};
+$("co").onchange=function(){S.co=this.value;if(S.co=="UAE")S.cur="AED";if(S.co=="IN")S.cur="₹";$("cur").value=S.cur;CATS=cats();save();render()};
+var PAL=[["Indigo","#6366f1","#8b5cf6"],["Ocean","#0ea5e9","#2563eb"],["Emerald","#10b981","#047857"],["Teal","#14b8a6","#0f766e"],["Sunset","#f97316","#ec4899"],["Rose","#f43f5e","#be123c"],["Violet","#a855f7","#6d28d9"],["Slate","#64748b","#1e293b"]],STY=[["soft","Soft"],["flat","Flat"],["sharp","Sharp"]];
+function setPal(i){S.pal=i;save();applyLook()}
+function setSty(k){S.sty=k;save();applyLook()}
+function applyLook(){var p=PAL[S.pal||0],r=document.documentElement;r.style.setProperty("--ac",p[1]);r.style.setProperty("--ac2","color-mix(in srgb,"+p[1]+" 16%,var(--card))");r.style.setProperty("--g","linear-gradient(135deg,"+p[1]+","+p[2]+")");r.setAttribute("data-sty",S.sty||"soft");
+ $("pp").innerHTML='<h2>Colour</h2><div class="dots">'+PAL.map(function(x,i){return'<button class="dot'+((S.pal||0)==i?" on":"")+'" title="'+x[0]+'" style="background:linear-gradient(135deg,'+x[1]+','+x[2]+')" onclick="setPal('+i+')"></button>'}).join("")+'</div><h2 style="margin-top:14px">Card style</h2><div class="fl">'+STY.map(function(x){return'<button class="s'+((S.sty||"soft")==x[0]?" on":"")+'" onclick="setSty(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div><small style="color:var(--mu)">Use 🌓 for light or dark mode.</small>'}
+$("pb").onclick=function(){var e=$("pp");e.style.display=e.style.display=="none"?"block":"none"};
+applyLook();
+$("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");r.setAttribute("data-theme",d=="dark"?"light":"dark")};
+render();
+</script>
+</body>
+</html>
